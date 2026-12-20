@@ -1,6 +1,6 @@
 // Generate kartu GitHub Stats & Most Used Languages sendiri (tanpa server pihak ketiga).
 // Jalan di GitHub Actions: node .github/scripts/generate-stats.mjs
-// Output: generated/stats.svg dan generated/languages.svg
+// Output: generated/stats.svg, generated/languages.svg, generated/activity.svg
 //
 // ENV:
 //   GH_TOKEN       token GitHub (otomatis dari workflow)
@@ -52,6 +52,11 @@ async function fetchData() {
       user(login: $login) {
         createdAt
         followers { totalCount }
+        contributionsCollection {
+          contributionCalendar {
+            weeks { contributionDays { date contributionCount } }
+          }
+        }
         pullRequests { totalCount }
         issues { totalCount }
         repositoriesContributedTo(contributionTypes: [COMMIT, PULL_REQUEST, ISSUE]) { totalCount }
@@ -104,7 +109,13 @@ async function fetchData() {
     }
   }
 
+  const days = u.contributionsCollection.contributionCalendar.weeks
+    .flatMap((w) => w.contributionDays)
+    .map((d) => ({ date: d.date, count: d.contributionCount }))
+    .slice(-31);
+
   return {
+    days,
     stats: {
       commits,
       prs: u.pullRequests.totalCount,
@@ -119,7 +130,14 @@ async function fetchData() {
 }
 
 function mockData() {
+  const counts = [2,0,4,6,3,8,1,0,5,9,12,7,3,0,2,6,4,10,14,8,5,1,0,3,7,11,6,4,9,2,5];
+  const today = new Date();
+  const days = counts.map((count, i) => {
+    const d = new Date(today); d.setDate(today.getDate() - (counts.length - 1 - i));
+    return { date: d.toISOString().slice(0, 10), count };
+  });
   return {
+    days,
     stats: { commits: 412, prs: 18, issues: 6, stars: 52, repos: 24, contributed: 5, followers: 20 },
     langs: {
       JavaScript: { size: 412000, color: "#f1e05a" },
@@ -255,9 +273,75 @@ function statsCard(s) {
   return frame(W, H, "GitHub Stats", ICON_CHART, body);
 }
 
+// ---------- activity card ----------
+function activityCard(days) {
+  const W = 880, H = 300;
+  const L = 56, R = 28, T = 78, B = 52;
+  const cw = W - L - R, ch = H - T - B;
+  const max = Math.max(4, ...days.map((d) => d.count));
+  const step = Math.ceil(max / 4);
+  const top = step * 4;
+  const x = (i) => L + (days.length === 1 ? cw / 2 : (i / (days.length - 1)) * cw);
+  const y = (v) => T + ch - (v / top) * ch;
+
+  const pts = days.map((d, i) => [x(i), y(d.count)]);
+  // garis halus (catmull-rom -> bezier)
+  let line = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = Math.min(T + ch, p1[1] + (p2[1] - p0[1]) / 6);
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = Math.min(T + ch, p2[1] - (p3[1] - p1[1]) / 6);
+    line += ` C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  const area = `${line} L${pts.at(-1)[0].toFixed(1)} ${T + ch} L${pts[0][0].toFixed(1)} ${T + ch} Z`;
+
+  const grid = [0, 1, 2, 3, 4]
+    .map((k) => {
+      const v = step * k, yy = y(v);
+      return `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="${C.border}" stroke-dasharray="${k ? "3 5" : "0"}"/>
+      <text x="${L - 12}" y="${yy + 4}" text-anchor="end" class="m" font-size="11" fill="${C.dim}">${v}</text>`;
+    })
+    .join("");
+
+  const fmtDay = (s) => new Date(s + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const labels = days
+    .map((d, i) => (i % 5 === 0 || i === days.length - 1) && !(i !== days.length - 1 && days.length - 1 - i < 3)
+      ? `<text x="${x(i)}" y="${H - 22}" text-anchor="middle" class="m" font-size="11" fill="${C.dim}">${fmtDay(d.date)}</text>` : "")
+    .join("");
+
+  const peak = days.reduce((a, d) => (d.count > a.count ? d : a), days[0]);
+  const total = days.reduce((a, d) => a + d.count, 0);
+  const dots = pts
+    .map(([px, py], i) => `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${days[i] === peak ? 5 : 3}" fill="${C.bg}" stroke="${days[i] === peak ? C.purple : C.blue}" stroke-width="2"/>`)
+    .join("");
+  const pi = days.indexOf(peak);
+  const tipX = Math.min(Math.max(x(pi), L + 50), W - R - 50);
+  const tip = peak.count > 0 ? `<g transform="translate(${tipX} ${y(peak.count) - 30})">
+      <rect x="-48" y="-14" width="96" height="22" rx="6" fill="${C.purple}"/>
+      <text y="1" text-anchor="middle" class="m" font-size="11" font-weight="700" fill="${C.bg}">peak · ${peak.count}</text>
+    </g>` : "";
+
+  const body = `
+  <text x="${W - 24}" y="38" text-anchor="end" class="t" font-size="13" fill="${C.muted}"><tspan font-weight="700" fill="${C.text}">${total}</tspan> contributions · last ${days.length} days</text>
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${C.blue}" stop-opacity=".35"/>
+      <stop offset="1" stop-color="${C.blue}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  ${grid}
+  <path d="${area}" fill="url(#fill)" class="row"/>
+  <path d="${line}" fill="none" stroke="${C.blue}" stroke-width="2.5" stroke-linecap="round"/>
+  ${dots}
+  ${tip}
+  ${labels}`;
+  return frame(W, H, "Contribution Activity", ICON_CHART, body);
+}
+
 // ---------- run ----------
 const data = process.env.MOCK ? mockData() : await fetchData();
 mkdirSync("generated", { recursive: true });
 writeFileSync("generated/stats.svg", statsCard(data.stats));
 writeFileSync("generated/languages.svg", languagesCard(data.langs));
+writeFileSync("generated/activity.svg", activityCard(data.days));
 console.log("Done:", JSON.stringify(data.stats));
