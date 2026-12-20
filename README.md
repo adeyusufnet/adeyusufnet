@@ -131,7 +131,7 @@ Task management dashboard that separates personal tasks from team projects, each
 
 <p align="center"><a href="https://dribbble.com/adeyusuf">➡️ See more shots on Dribbble</a></p>
 
-## 📌 Featured Repositories
+<!-- ## 📌 Featured Repositories
 
 <div align="center">
 <table>
@@ -144,7 +144,7 @@ Task management dashboard that separates personal tasks from team projects, each
 <td><a href="https://github.com/adeyusufnet/project-u-restaurant"><img src="https://github-readme-stats.vercel.app/api/pin/?username=adeyusufnet&repo=project-u-restaurant&theme=tokyonight&hide_border=true" alt="project-u-restaurant"/></a></td>
 </tr>
 </table>
-</div>
+</div> -->
 
 ## ✍️ Latest Blog Posts
 
