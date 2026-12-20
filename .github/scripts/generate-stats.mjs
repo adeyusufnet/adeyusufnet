@@ -179,9 +179,9 @@ function frame(w, h, title, icon, body) {
 const ICON_CODE = `<path d="M6 4 1 9l5 5M14 4l5 5-5 5" fill="none" stroke="${C.blue}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -1)"/>`;
 const ICON_CHART = `<path d="M2 16V9M8 16V4M14 16v-5M20 16V1" fill="none" stroke="${C.purple}" stroke-width="2.2" stroke-linecap="round" transform="translate(-1 0) scale(.9)"/>`;
 
-// ---------- languages card ----------
+// ---------- languages card (lebar, satu baris sendiri) ----------
 function languagesCard(langs) {
-  const W = 440, H = 300;
+  const W = 880, H = 280;
   const total = Object.values(langs).reduce((a, l) => a + l.size, 0) || 1;
   const all = Object.entries(langs)
     .map(([name, l]) => ({ name, color: l.color, pct: (l.size / total) * 100 }))
@@ -193,59 +193,66 @@ function languagesCard(langs) {
   const others = all.filter((l) => l.name !== HIGHLIGHT).slice(0, MAX_LANGS - 1);
   const shown = [hl, ...others];
   const shownTotal = shown.reduce((a, l) => a + l.pct, 0) || 1;
+  const maxPct = Math.max(...shown.map((l) => l.pct), 1);
 
-  // stacked bar
+  // highlight block (kiri)
+  const hlW = 360, hlH = 150;
+  const badge = rank === 1 ? "MOST USED" : rank ? `#${rank} LANGUAGE` : "FAVORITE";
+  const hlBlock = `
+  <g transform="translate(24 62)" class="row">
+    <rect width="${hlW}" height="${hlH}" rx="12" fill="#2a2a20" stroke="${C.js}" stroke-opacity=".55"/>
+    <rect x="20" y="22" width="56" height="56" rx="10" fill="${C.js}"/>
+    <text x="48" y="60" text-anchor="middle" class="t" font-size="23" font-weight="800" fill="#1a1b26">JS</text>
+    <text x="92" y="46" class="t" font-size="20" font-weight="700" fill="${C.text}">${esc(hl.name)}</text>
+    <rect x="92" y="56" width="${badge.length * 7.6 + 22}" height="20" rx="10" fill="${C.js}" fill-opacity=".14"/>
+    <text x="100" y="70" class="m" font-size="10.5" font-weight="700" fill="${C.js}" letter-spacing=".5">★ ${badge}</text>
+    <text x="20" y="128" class="t" font-size="44" font-weight="800" fill="${C.js}">${hl.pct.toFixed(1)}<tspan font-size="20" dx="3">%</tspan></text>
+    <text x="${hlW - 20}" y="128" text-anchor="end" class="t" font-size="12" fill="${C.muted}">of all code in my repos</text>
+  </g>`;
+
+  // daftar bahasa lain (kanan) dengan bar masing-masing
+  const lx = 24 + hlW + 28, lw = W - 24 - lx;
+  const rows = others
+    .map((l, i) => {
+      const y = 72 + i * 29;
+      const trackX = 120, trackW = lw - trackX - 56;
+      const w = Math.max((l.pct / maxPct) * trackW, 3);
+      return `<g transform="translate(${lx} ${y})" class="row" style="animation-delay:${0.15 + i * 0.08}s">
+        <circle cx="6" cy="6" r="5" fill="${l.color}"/>
+        <text x="18" y="11" class="t" font-size="13" fill="${C.muted}">${esc(l.name)}</text>
+        <rect x="${trackX}" y="2" width="${trackW}" height="8" rx="4" fill="${C.border}"/>
+        <rect x="${trackX}" y="2" width="${w.toFixed(1)}" height="8" rx="4" fill="${l.color}" class="bar"/>
+        <text x="${lw}" y="11" text-anchor="end" class="m" font-size="12" fill="${C.dim}">${l.pct.toFixed(1)}%</text>
+      </g>`;
+    })
+    .join("");
+
+  // stacked bar semua bahasa (bawah)
   let x = 0;
   const barW = W - 48;
   const segs = shown
     .map((l) => {
       const w = Math.max((l.pct / shownTotal) * barW, l.pct > 0 ? 3 : 0);
-      const s = `<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="8" fill="${l.name === HIGHLIGHT ? C.js : l.color}"/>`;
+      const s = `<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="10" fill="${l.name === HIGHLIGHT ? C.js : l.color}"/>`;
       x += w;
       return s;
     })
     .join("");
 
-  // highlight block
-  const badge = rank === 1 ? "MOST USED" : rank ? `#${rank} LANGUAGE` : "FAVORITE";
-  const hlBlock = `
-  <g transform="translate(24 58)" class="row">
-    <rect width="${W - 48}" height="84" rx="10" fill="#2a2a20" stroke="${C.js}" stroke-opacity=".55"/>
-    <rect x="16" y="18" width="48" height="48" rx="8" fill="${C.js}"/>
-    <text x="40" y="54" text-anchor="middle" class="t" font-size="20" font-weight="800" fill="#1a1b26">JS</text>
-    <text x="80" y="38" class="t" font-size="18" font-weight="700" fill="${C.text}">${esc(hl.name)}</text>
-    <rect x="80" y="48" width="${badge.length * 7.6 + 22}" height="20" rx="10" fill="${C.js}" fill-opacity=".14"/>
-    <text x="88" y="62" class="m" font-size="10.5" font-weight="700" fill="${C.js}" letter-spacing=".5">★ ${badge}</text>
-    <text x="${W - 64}" y="52" text-anchor="end" class="t" font-size="30" font-weight="800" fill="${C.js}">${hl.pct.toFixed(1)}<tspan font-size="16" dx="2">%</tspan></text>
-  </g>`;
-
-  // others: 2 columns
-  const rows = others
-    .map((l, i) => {
-      const col = i % 2, row = Math.floor(i / 2);
-      const cx = 24 + col * ((W - 48) / 2), cy = 196 + row * 26;
-      return `<g transform="translate(${cx} ${cy})" class="row" style="animation-delay:${0.15 + i * 0.08}s">
-        <circle cx="6" cy="-4" r="5" fill="${l.color}"/>
-        <text x="18" y="0" class="t" font-size="13" fill="${C.muted}">${esc(l.name)}</text>
-        <text x="${(W - 48) / 2 - 16}" y="0" text-anchor="end" class="m" font-size="12" fill="${C.dim}">${l.pct.toFixed(1)}%</text>
-      </g>`;
-    })
-    .join("");
-
   const body = `${hlBlock}
-  <g transform="translate(24 162)">
-    <clipPath id="clip"><rect width="${barW}" height="8" rx="4"/></clipPath>
-    <rect width="${barW}" height="8" rx="4" fill="${C.border}"/>
+  ${rows}
+  <g transform="translate(24 238)">
+    <clipPath id="clip"><rect width="${barW}" height="10" rx="5"/></clipPath>
+    <rect width="${barW}" height="10" rx="5" fill="${C.border}"/>
     <g clip-path="url(#clip)"><g class="bar">${segs}</g></g>
-  </g>
-  ${rows}`;
+  </g>`;
 
   return frame(W, H, "Most Used Languages", ICON_CODE, body);
 }
 
-// ---------- stats card ----------
+// ---------- stats card (lebar, 6 angka sebaris) ----------
 function statsCard(s) {
-  const W = 440, H = 300;
+  const W = 880, H = 170;
   const items = [
     ["Total Commits", s.commits, C.blue, "M3 8h3m6 0h3M9 8a3 3 0 1 0 0 .01"],
     ["Pull Requests", s.prs, C.purple, "M4 2v12M4 2a2 2 0 1 0 0 .01M12 14V6c0-2-1-3-3-3H7m5 11a2 2 0 1 0 0 .01"],
@@ -254,22 +261,22 @@ function statsCard(s) {
     ["Public Repos", s.repos, C.green, "M3 2h9v12H4.5A1.5 1.5 0 0 1 3 12.5zm0 10.5A1.5 1.5 0 0 1 4.5 11H12"],
     ["Contributed To", s.contributed, C.cyan, "M5 4l-3 4 3 4m6-8 3 4-3 4"],
   ];
-  const cellW = (W - 48 - 12) / 2;
+  const gap = 12;
+  const cellW = (W - 48 - gap * (items.length - 1)) / items.length;
   const cells = items
     .map(([label, val, color, d], i) => {
-      const col = i % 2, row = Math.floor(i / 2);
-      const x = 24 + col * (cellW + 12), y = 58 + row * 74;
-      return `<g transform="translate(${x} ${y})" class="row" style="animation-delay:${i * 0.07}s">
-        <rect width="${cellW}" height="62" rx="10" fill="${C.panel}" stroke="${C.border}"/>
-        <g transform="translate(16 15)"><path d="${d}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <text x="40" y="27" class="t" font-size="12" fill="${C.muted}">${esc(label)}</text>
-        <text x="16" y="52" class="t" font-size="20" font-weight="700" fill="${C.text}">${fmt(val)}</text>
+      const x = 24 + i * (cellW + gap), y = 58;
+      return `<g transform="translate(${x.toFixed(1)} ${y})" class="row" style="animation-delay:${i * 0.07}s">
+        <rect width="${cellW.toFixed(1)}" height="80" rx="10" fill="${C.panel}" stroke="${C.border}"/>
+        <g transform="translate(14 14)"><path d="${d}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="14" y="64" class="t" font-size="24" font-weight="700" fill="${C.text}">${fmt(val)}</text>
+        <text x="36" y="26" class="t" font-size="11.5" fill="${C.muted}">${esc(label)}</text>
       </g>`;
     })
     .join("");
   const updated = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Jakarta" });
   const body = `${cells}
-  <text x="${W - 24}" y="${H - 14}" text-anchor="end" class="m" font-size="10" fill="${C.dim}">updated ${esc(updated)}</text>`;
+  <text x="${W - 24}" y="38" text-anchor="end" class="m" font-size="10.5" fill="${C.dim}">updated ${esc(updated)}</text>`;
   return frame(W, H, "GitHub Stats", ICON_CHART, body);
 }
 
