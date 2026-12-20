@@ -27,8 +27,7 @@ I'm a **Product Engineer** based in **Jakarta, Indonesia** 🇮🇩 with **3+ ye
 
 - 🦀 Learning **Rust** every day
 - 🗄️ Leveling up on the **backend**: SQL/PostgreSQL & system design
-- 🤖 Building automations with **n8n**
-- ✍️ Sharing programming fundamentals on Threads [@adeyusufnet](https://www.threads.net/@adeyusufnet)
+<!-- - 🤖 Building automations with **n8n** -->
 
 ## ✍️ Latest Blog Posts
 
@@ -60,7 +59,7 @@ I'm a **Product Engineer** based in **Jakarta, Indonesia** 🇮🇩 with **3+ ye
 
 </div>
 
-## 📌 Featured Projects
+<!-- ## 📌 Featured Projects
 
 <div align="center">
 
@@ -69,7 +68,7 @@ I'm a **Product Engineer** based in **Jakarta, Indonesia** 🇮🇩 with **3+ ye
 <a href="https://github.com/adeyusufnet/project-travelindo"><img src="https://github-readme-stats.vercel.app/api/pin/?username=adeyusufnet&repo=project-travelindo&theme=tokyonight&hide_border=true" alt="project-travelindo"/></a>
 <a href="https://github.com/adeyusufnet/project-u-restaurant"><img src="https://github-readme-stats.vercel.app/api/pin/?username=adeyusufnet&repo=project-u-restaurant&theme=tokyonight&hide_border=true" alt="project-u-restaurant"/></a>
 
-</div>
+</div> -->
 
 ## 📊 GitHub Stats
 
