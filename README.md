@@ -141,8 +141,9 @@ Task management dashboard that separates personal tasks from team projects, each
 
 <div align="center">
 
-<img src="./generated/stats.svg" alt="GitHub stats" width="49%" />
-<img src="./generated/languages.svg" alt="Most used languages" width="49%" />
+<img src="./generated/stats.svg" alt="GitHub stats" width="100%" />
+
+<img src="./generated/languages.svg" alt="Most used languages" width="100%" />
 
 <img src="https://streak-stats.demolab.com?user=adeyusufnet&theme=tokyonight&hide_border=true" alt="GitHub streak"/>
 
