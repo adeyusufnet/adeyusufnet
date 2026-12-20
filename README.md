@@ -2,7 +2,7 @@
 
 <img src="./assets/banner.png" alt="Ade Yusuf: Product Engineer, Frontend Developer and UI/UX Designer" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=26&duration=3500&pause=800&color=7AA2F7&center=true&vCenter=true&width=640&height=50&lines=Designing+it+in+Figma%2C+shipping+it+in+React;Product+Engineer+from+Jakarta%2C+Indonesia;Clean+UI.+Fast+pages.+Happy+users." alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=26&duration=3500&pause=800&color=7AA2F7&center=true&vCenter=true&width=640&height=50&lines=Designing+it+in+Figma%2C+shipping+it+in+React;Product+Engineer+from+Bogor%2C+Indonesia;Clean+UI.+Fast+pages.+Happy+users." alt="Typing SVG" />
 
 <a href="https://adeyusuf.net"><img src="https://img.shields.io/badge/Portfolio-adeyusuf.net-7AA2F7?style=flat-square&labelColor=1a1b26&logo=googlechrome&logoColor=7AA2F7" alt="Portfolio"/></a>
 <a href="https://www.linkedin.com/in/adeyusuf"><img src="https://img.shields.io/badge/LinkedIn-adeyusuf-0A66C2?style=flat-square&labelColor=1a1b26&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
@@ -13,13 +13,9 @@
 
 <br/>
 
-<table>
-<tr>
-<td width="55%" valign="top">
+## 👋 About Me
 
-### 👋 About Me
-
-I'm **Ade Yusuf**, a **Product Engineer** based in **Jakarta, Indonesia** with **3+ years** of experience. I work across the whole product surface: I research and design the interface in Figma, then build it myself in React and Next.js, so nothing gets lost in the handoff.
+I'm **Ade Yusuf**, a **Product Engineer** based in **Bogor, Indonesia** with **3+ years** of experience. I work across the whole product surface: I research and design the interface in Figma, then build it myself in React and Next.js, so nothing gets lost in the handoff.
 
 - 🔭 Designing & building personal finance and productivity apps
 - 🌱 Learning **Rust**, **PostgreSQL** and **system design**
@@ -27,46 +23,25 @@ I'm **Ade Yusuf**, a **Product Engineer** based in **Jakarta, Indonesia** with *
 - ✍️ Writing about frontend at [adeyusuf.net/blogs](https://www.adeyusuf.net/blogs)
 - ⚡ Fun fact: I'm the designer *and* the developer, so I argue with myself in code reviews
 
-</td>
-<td width="45%" valign="top">
-
-```ts
-const ade: ProductEngineer = {
-  location: "Jakarta, Indonesia 🇮🇩",
-  experience: "3+ years",
-  design: ["Figma", "Design Systems", "UX Research"],
-  frontend: ["React", "Next.js", "TypeScript"],
-  mobile: ["React Native"],
-  focus: ["Performance", "SEO", "Accessibility"],
-  learning: ["Rust", "PostgreSQL", "System Design"],
-  workStyle: "remote-first",
-  openTo: ["Full-time", "Freelance"],
-};
-```
-
-</td>
-</tr>
-</table>
-
 ## 💼 What I Do
 
 <table>
 <tr>
 <td width="33%" valign="top">
+<img src="./assets/what-i-do/ui-ux-design.png" alt="UI/UX Design" width="100%" />
 
-#### 🎨 UI/UX Design
 User flows, wireframes, high-fidelity UI and reusable **design systems** for web & mobile apps, built in Figma.
 
 </td>
 <td width="33%" valign="top">
+<img src="./assets/what-i-do/frontend-engineering.png" alt="Frontend Engineering" width="100%" />
 
-#### ⚛️ Frontend Engineering
 Production-ready interfaces with **React, Next.js & React Native**, typed with TypeScript and state managed with TanStack Query & Zustand.
 
 </td>
 <td width="33%" valign="top">
+<img src="./assets/what-i-do/performance-seo.png" alt="Performance and SEO" width="100%" />
 
-#### ⚡ Performance & SEO
 Choosing the right rendering strategy (**SSG, SSR, ISR, RSC**), optimizing Core Web Vitals and making pages search-friendly.
 
 </td>
@@ -75,10 +50,10 @@ Choosing the right rendering strategy (**SSG, SSR, ISR, RSC**), optimizing Core 
 
 ## 🧭 Experience
 
-| Role | Where | Focus |
-| :-- | :-- | :-- |
-| **Freelance Product Engineer** | Remote · Present | UI/UX design, frontend development & web maintenance for clients |
-| **Frontend Developer** | PT. Rembon Karya Digital | Building and integrating web interfaces in a product team |
+| Role | Experience |
+| :-- | :-- |
+| **Freelance Product Engineer** | Designing UI/UX, building frontends and maintaining websites for clients, end to end |
+| **Frontend Developer** | 3+ years building and integrating web interfaces with React & Next.js in a product team |
 
 ## 🛠️ Tech Stack
 
@@ -97,6 +72,8 @@ Choosing the right rendering strategy (**SSG, SSR, ISR, RSC**), optimizing Core 
 <img src="https://skillicons.dev/icons?i=rust,postgres,py,docker,linux&perline=5" alt="Learning"/>
 
 </div>
+
+<!-- HIDDEN FOR NOW: hapus baris pembuka & penutup komentar ini untuk menampilkan lagi
 
 ## 🎨 Design Case Studies
 
@@ -131,7 +108,7 @@ Task management dashboard that separates personal tasks from team projects, each
 
 <p align="center"><a href="https://dribbble.com/adeyusuf">➡️ See more shots on Dribbble</a></p>
 
-<!-- ## 📌 Featured Repositories
+## 📌 Featured Repositories
 
 <div align="center">
 <table>
@@ -144,7 +121,9 @@ Task management dashboard that separates personal tasks from team projects, each
 <td><a href="https://github.com/adeyusufnet/project-u-restaurant"><img src="https://github-readme-stats.vercel.app/api/pin/?username=adeyusufnet&repo=project-u-restaurant&theme=tokyonight&hide_border=true" alt="project-u-restaurant"/></a></td>
 </tr>
 </table>
-</div> -->
+</div>
+
+-->
 
 ## ✍️ Latest Blog Posts
 
@@ -162,8 +141,8 @@ Task management dashboard that separates personal tasks from team projects, each
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=adeyusufnet&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github" alt="GitHub stats"/>
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=adeyusufnet&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top languages"/>
+<img src="./generated/stats.svg" alt="GitHub stats" width="49%" />
+<img src="./generated/languages.svg" alt="Most used languages" width="49%" />
 
 <img src="https://streak-stats.demolab.com?user=adeyusufnet&theme=tokyonight&hide_border=true" alt="GitHub streak"/>
 
