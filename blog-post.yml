@@ -1,0 +1,23 @@
+name: Latest Blog Posts
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # tiap hari jam 07:00 WIB
+  workflow_dispatch: # bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil 5 artikel terbaru dari RSS adeyusuf.net
+        uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          feed_list: "https://www.adeyusuf.net/rss.xml"
+          max_post_count: 5
+          template: "- [$title]($url) <sub>· $date</sub>$newline"
+          date_format: "mmm d, yyyy"
+          commit_message: "docs: update latest blog posts"
