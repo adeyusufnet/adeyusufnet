@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/banner.png" alt="Ade Yusuf: Product Engineer, Frontend Developer and UI/UX Designer" width="100%" />
+
 <img src="https://readme-typing-svg.demolab.com?font=Righteous&size=32&duration=3500&pause=800&color=7AA2F7&center=true&vCenter=true&width=620&height=70&lines=Hi+There!+%F0%9F%91%8B;I'm+Ade+Yusuf;Product+Engineer;Frontend+Developer+%7C+UI%2FUX+Designer" alt="Typing SVG" />
 
 ### 🎨 Designing it in Figma, shipping it in React 🚀
