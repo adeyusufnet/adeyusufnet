@@ -153,7 +153,7 @@ Task management dashboard that separates personal tasks from team projects, each
 <br/>
 <div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=adeyusufnet&theme=tokyo-night&hide_border=true&area=true" alt="Activity graph"/>
+<img src="./generated/activity.svg" alt="Activity graph"/>
 
 </div>
 </details>
