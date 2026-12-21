@@ -22,27 +22,27 @@
     <text x="92" y="46" class="t" font-size="20" font-weight="700" fill="#c0caf5">JavaScript</text>
     <rect x="92" y="56" width="90.39999999999999" height="20" rx="10" fill="#f7df1e" fill-opacity=".14"/>
     <text x="100" y="70" class="m" font-size="10.5" font-weight="700" fill="#f7df1e" letter-spacing=".5">★ MOST USED</text>
-    <text x="20" y="128" class="t" font-size="44" font-weight="800" fill="#f7df1e">63.1<tspan font-size="20" dx="3">%</tspan></text>
+    <text x="20" y="128" class="t" font-size="44" font-weight="800" fill="#f7df1e">63.0<tspan font-size="20" dx="3">%</tspan></text>
     <text x="340" y="128" text-anchor="end" class="t" font-size="12" fill="#a9b1d6">of all code in my repos</text>
   </g>
   <g transform="translate(412 72)" class="row" style="animation-delay:0.15s">
         <circle cx="6" cy="6" r="5" fill="#663399"/>
         <text x="18" y="11" class="t" font-size="13" fill="#a9b1d6">CSS</text>
         <rect x="120" y="2" width="268" height="8" rx="4" fill="#2f3549"/>
-        <rect x="120" y="2" width="60.2" height="8" rx="4" fill="#663399" class="bar"/>
+        <rect x="120" y="2" width="60.3" height="8" rx="4" fill="#663399" class="bar"/>
         <text x="444" y="11" text-anchor="end" class="m" font-size="12" fill="#737aa2">14.2%</text>
       </g><g transform="translate(412 101)" class="row" style="animation-delay:0.22999999999999998s">
         <circle cx="6" cy="6" r="5" fill="#c6538c"/>
         <text x="18" y="11" class="t" font-size="13" fill="#a9b1d6">SCSS</text>
         <rect x="120" y="2" width="268" height="8" rx="4" fill="#2f3549"/>
-        <rect x="120" y="2" width="40.5" height="8" rx="4" fill="#c6538c" class="bar"/>
+        <rect x="120" y="2" width="40.6" height="8" rx="4" fill="#c6538c" class="bar"/>
         <text x="444" y="11" text-anchor="end" class="m" font-size="12" fill="#737aa2">9.5%</text>
       </g><g transform="translate(412 130)" class="row" style="animation-delay:0.31s">
         <circle cx="6" cy="6" r="5" fill="#e34c26"/>
         <text x="18" y="11" class="t" font-size="13" fill="#a9b1d6">HTML</text>
         <rect x="120" y="2" width="268" height="8" rx="4" fill="#2f3549"/>
-        <rect x="120" y="2" width="32.9" height="8" rx="4" fill="#e34c26" class="bar"/>
-        <text x="444" y="11" text-anchor="end" class="m" font-size="12" fill="#737aa2">7.7%</text>
+        <rect x="120" y="2" width="33.0" height="8" rx="4" fill="#e34c26" class="bar"/>
+        <text x="444" y="11" text-anchor="end" class="m" font-size="12" fill="#737aa2">7.8%</text>
       </g><g transform="translate(412 159)" class="row" style="animation-delay:0.39s">
         <circle cx="6" cy="6" r="5" fill="#3178c6"/>
         <text x="18" y="11" class="t" font-size="13" fill="#a9b1d6">TypeScript</text>
@@ -59,6 +59,6 @@
   <g transform="translate(24 238)">
     <clipPath id="clip"><rect width="832" height="10" rx="5"/></clipPath>
     <rect width="832" height="10" rx="5" fill="#2f3549"/>
-    <g clip-path="url(#clip)"><g class="bar"><rect x="0.0" y="0" width="525.2" height="10" fill="#f7df1e"/><rect x="525.2" y="0" width="117.9" height="10" fill="#663399"/><rect x="643.1" y="0" width="79.3" height="10" fill="#c6538c"/><rect x="722.4" y="0" width="64.5" height="10" fill="#e34c26"/><rect x="786.9" y="0" width="44.6" height="10" fill="#3178c6"/><rect x="831.5" y="0" width="3.0" height="10" fill="#41b883"/></g></g>
+    <g clip-path="url(#clip)"><g class="bar"><rect x="0.0" y="0" width="524.7" height="10" fill="#f7df1e"/><rect x="524.7" y="0" width="118.1" height="10" fill="#663399"/><rect x="642.8" y="0" width="79.4" height="10" fill="#c6538c"/><rect x="722.2" y="0" width="64.6" height="10" fill="#e34c26"/><rect x="786.8" y="0" width="44.7" height="10" fill="#3178c6"/><rect x="831.5" y="0" width="3.0" height="10" fill="#41b883"/></g></g>
   </g>
 </svg>
